@@ -1,6 +1,7 @@
 .footer {
   margin-top: var(--space-8);
-  padding-block: var(--space-6);
+  /* El hueco inferior deja sitio al botón flotante de opinión. */
+  padding-block: var(--space-6) calc(var(--space-6) + 4.5rem);
   border-top: 1px solid var(--line);
   background: var(--bg-1);
   color: var(--text-2);

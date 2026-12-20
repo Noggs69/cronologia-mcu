@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { FeedbackWidget } from '../feedback/FeedbackWidget';
 import { Icon } from '../ui/Icon';
 import { Footer } from './Footer';
 import styles from './AppLayout.module.css';
@@ -56,6 +57,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      <FeedbackWidget />
       <ScrollRestoration />
     </div>
   );

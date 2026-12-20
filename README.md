@@ -11,6 +11,7 @@ conexiones entre títulos.
 - **Mapa de conexiones** con nodos arrastrables y filtros por personaje, fase y tipo de vínculo.
 - **Buscador y filtros** por texto, fase, personaje, tipo y año.
 - **Progreso**: marca lo que has visto (se guarda en `localStorage`), «Sorpréndeme» y modo sin spoilers.
+- **Opinión**: un botón flotante abre un formulario de valoración que se envía a Formspree.
 - **Accesible**: teclado, lectores de pantalla, contraste AA y `prefers-reduced-motion`.
 
 > Proyecto de aficionados sin ánimo de lucro, sin relación con Marvel Studios ni con The Walt
@@ -193,6 +194,26 @@ Zod (`src/data/schema.ts`) y se niega a iniciar si algo no encaja, indicando el 
 
 6. **Comprueba.** `npm test` valida el esquema, las referencias, el recuento de palabras, el
    orden de las conexiones y la numeración cronológica.
+
+## Cómo recibir los comentarios
+
+El botón «💬 ¿Qué te parece?» envía la valoración a [Formspree](https://formspree.io/), que
+reenvía cada comentario a tu correo. El plan gratuito basta para un sitio personal.
+
+1. Crea una cuenta en <https://formspree.io/register>.
+2. Pulsa **New form**, ponle un nombre (por ejemplo, «Cronología MCU») e indica el correo
+   donde quieres recibir los comentarios.
+3. Copia el endpoint del formulario. Tiene esta forma:
+   `https://formspree.io/f/xxxxxxxx`.
+4. Ábrelo en `src/config/feedback.ts` y sustituye `PEGA_AQUI_TU_ENDPOINT` por esa URL,
+   entre las comillas.
+5. Vuelve a compilar y publicar (`npm run deploy:cloudflare`, o el despliegue que uses).
+6. Envía un comentario de prueba desde la web. Formspree puede pedirte que confirmes el
+   formulario la primera vez; hazlo desde el correo que te llegue.
+
+Mientras el endpoint siga siendo el texto de ejemplo, el formulario avisa y no envía nada.
+La URL de Formspree es pública: no es una clave secreta. La política de seguridad del sitio
+ya permite las peticiones a `https://formspree.io`.
 
 ## Cómo actualizar los tráilers
 

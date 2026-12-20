@@ -1,0 +1,242 @@
+.launcher {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: calc(100vw - 2rem);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  box-shadow: var(--shadow-pop);
+  transition:
+    background var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.launcher:hover {
+  background: var(--brand-hover);
+}
+
+.launcher:active {
+  transform: scale(0.97);
+}
+
+.dialog {
+  width: min(calc(100vw - 1.5rem), 28rem);
+  max-width: none;
+  max-height: min(90dvh, 40rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-1);
+  color: var(--text-1);
+  box-shadow: var(--shadow-pop);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 82%);
+  backdrop-filter: blur(4px);
+}
+
+.dialog[open] {
+  animation: pop 260ms var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-3);
+}
+
+.close:hover {
+  background: var(--brand);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stars {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.stars legend {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.starRow {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--text-3);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.star input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.starOn {
+  color: var(--focus);
+}
+
+.star:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.optional {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.field textarea,
+.field input {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-0);
+  color: var(--text-1);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field textarea:focus-visible,
+.field input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.fieldError,
+.submitError {
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+.submit {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.thanks {
+  padding: var(--space-5) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem);
+  z-index: 46;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 420px) {
+  .launcher {
+    font-size: 0.8125rem;
+    padding-inline: var(--space-3);
+  }
+
+  .dialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+}
