@@ -7,4 +7,4 @@
  *  Esta URL es pública (va en el navegador): no es una clave secreta.
  * ============================================================================
  */
-export const FEEDBACK_ENDPOINT = 'PEGA_AQUI_TU_ENDPOINT';
+export const FEEDBACK_ENDPOINT = 'https://formspree.io/f/mwlbrlnb';

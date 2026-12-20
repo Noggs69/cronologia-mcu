@@ -39,7 +39,14 @@ test.describe('opinión', () => {
     await expect(page.getByRole('search').getByRole('status')).not.toHaveText('63 títulos');
   });
 
-  test('si el envío falla, avisa y conserva lo escrito', async ({ page }) => {
+  test('valida el formulario y, si el envío sale bien, da las gracias', async ({ page }) => {
+    await page.route('https://formspree.io/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"ok":true}',
+      }),
+    );
     await page.goto('/');
     await page.getByRole('button', { name: LAUNCHER }).click();
     const dialog = page.getByRole('dialog', { name: '¿Qué te parece?' });
@@ -53,12 +60,10 @@ test.describe('opinión', () => {
     await dialog.getByLabel('Nombre o Instagram (opcional)').fill('@visitante');
     await dialog.getByRole('button', { name: 'Enviar comentario' }).click();
 
-    await expect(dialog.getByRole('alert')).toContainText('no se ha enviado');
-    await expect(dialog.getByLabel('¿Qué mejorarías o qué te ha gustado?')).toHaveValue(
-      'Más fichas de 2026',
-    );
-    await expect(dialog.getByLabel('Nombre o Instagram (opcional)')).toHaveValue('@visitante');
-    await expect(dialog.getByRole('radio', { name: '4 estrellas' })).toBeChecked();
-    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('status')).toHaveText('¡Gracias por tu comentario! 🦸');
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('status').filter({ hasText: '¡Gracias por tu comentario!' }),
+    ).toBeVisible();
   });
 });

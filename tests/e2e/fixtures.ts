@@ -25,6 +25,14 @@ export const test = base.extend<{ consoleErrors: string[] }>({
       await page.route('https://www.youtube-nocookie.com/**', (route) =>
         route.fulfill({ contentType: 'text/html', body: '<title>Reproductor simulado</title>' }),
       );
+      // Las pruebas no deben enviar comentarios reales al Formspree del sitio.
+      await page.route('https://formspree.io/**', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: '{"ok":true}',
+        }),
+      );
 
       await use(errors);
       expect(errors, 'La página no debe registrar errores').toEqual([]);
