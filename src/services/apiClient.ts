@@ -30,10 +30,10 @@ function hasMessage(value: unknown): value is { message: string } {
  * Pide JSON a la API y lo devuelve sin tipar, para validarlo después con Zod.
  * @throws {ApiError} si la red falla o el servidor responde con error.
  */
-async function getJson(path: string, signal?: AbortSignal): Promise<unknown> {
+async function getJson(path: string, signal?: AbortSignal, cache?: RequestCache): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(path, { headers: { accept: 'application/json' }, signal });
+    response = await fetch(path, { headers: { accept: 'application/json' }, signal, cache });
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
     throw new ApiError(
@@ -65,5 +65,6 @@ export async function fetchDataset(signal?: AbortSignal): Promise<Dataset> {
 
 /** Descarga las imágenes de todos los títulos, resueltas en el servidor a partir de TMDB. */
 export async function fetchMedia(signal?: AbortSignal): Promise<MediaResponse> {
-  return parseMediaResponse(await getJson(ENDPOINTS.media, signal));
+  // Revalida siempre: una respuesta antigua en caché no trae las fotos del reparto.
+  return parseMediaResponse(await getJson(ENDPOINTS.media, signal, 'no-cache'));
 }

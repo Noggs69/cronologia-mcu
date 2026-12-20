@@ -5,7 +5,10 @@ import { Icon } from '../ui/Icon';
 import styles from './flowNodes.module.css';
 
 /** Nodo de un título dentro del mapa. */
-export type TitleFlowNode = Node<{ title: Title; watched: boolean; dimmed: boolean }, 'title'>;
+export type TitleFlowNode = Node<
+  { title: Title; watched: boolean; dimmed: boolean; selected: boolean },
+  'title'
+>;
 
 /** Rótulo de columna con el nombre de una fase. */
 export type PhaseFlowNode = Node<{ label: string; caption: string; accent: number }, 'phase'>;
@@ -13,8 +16,8 @@ export type PhaseFlowNode = Node<{ label: string; caption: string; accent: numbe
 export type FlowNode = TitleFlowNode | PhaseFlowNode;
 
 /** Tarjeta de un título en el mapa: nombre, año y tipo, con el color de su fase. */
-export function TitleNode({ data, selected }: NodeProps<TitleFlowNode>) {
-  const { title, watched, dimmed } = data;
+export function TitleNode({ data }: NodeProps<TitleFlowNode>) {
+  const { title, watched, dimmed, selected } = data;
   return (
     <div
       className={styles.title}

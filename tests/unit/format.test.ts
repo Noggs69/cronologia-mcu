@@ -79,6 +79,7 @@ describe('medios', () => {
     posterUrl: 'https://image.tmdb.org/t/p/w500/p.jpg',
     backdropUrl: 'https://image.tmdb.org/t/p/w1280/b.jpg',
     tmdbUrl: 'https://www.themoviedb.org/movie/1',
+    castPhotos: {},
   };
 
   it('deja el título intacto si no hay medios', () => {

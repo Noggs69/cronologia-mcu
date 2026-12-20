@@ -15,6 +15,8 @@ export interface Catalog {
   primaryEvents: ReadonlyMap<string, TimelineEvent>;
   /** Ficha de cada título en TMDB, para enlazar la fuente de sus imágenes. */
   tmdbUrls: ReadonlyMap<string, string>;
+  /** Fotos del reparto, indexadas por título y nombre del intérprete. */
+  castPhotos: ReadonlyMap<string, Readonly<Record<string, string>>>;
 }
 
 /** Estado de la carga de imágenes, independiente de la del dataset. */
@@ -67,6 +69,7 @@ export function useCatalog(): CatalogState {
           media.tmdbUrl === null ? [] : [[id, media.tmdbUrl]],
         ),
       ),
+      castPhotos: new Map(Object.entries(items ?? {}).map(([id, media]) => [id, media.castPhotos])),
     };
   }, [dataset, items]);
 

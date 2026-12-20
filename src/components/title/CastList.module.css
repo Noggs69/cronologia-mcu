@@ -1,16 +1,43 @@
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: var(--space-2);
 }
 
 .item {
   display: grid;
-  gap: 1px;
-  padding: var(--space-3) var(--space-4);
+  grid-template-columns: 3.25rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg-1);
+}
+
+.photo,
+.fallback {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: var(--bg-3);
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+}
+
+.text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 
 .actor {

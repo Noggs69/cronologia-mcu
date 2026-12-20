@@ -39,8 +39,8 @@ export function Footer() {
             )}
           </a>
           <p>
-            Las imágenes de pósters y fondos proceden de TMDB. Este producto usa la API de TMDB,
-            pero no está avalado ni certificado por TMDB.
+            Las imágenes de pósters, fondos y reparto proceden de TMDB. Este producto usa la API de
+            TMDB, pero no está avalado ni certificado por TMDB.
           </p>
         </div>
         <p>

@@ -4,6 +4,8 @@ export interface TitleMedia {
   backdropUrl: string | null;
   /** Ficha del título en TMDB, para la atribución. */
   tmdbUrl: string | null;
+  /** Fotos de perfil indexadas por el nombre del intérprete en el dataset. */
+  castPhotos: Record<string, string>;
 }
 
 /** Respuesta de `GET /api/media`. */

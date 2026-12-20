@@ -3,7 +3,12 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../../server/app';
 import { loadConfig, type AppConfig } from '../../server/config';
 import { TtlCache } from '../../server/services/cache';
-import { comparableName, createTmdbClient, pickPosterPath } from '../../server/services/tmdbClient';
+import {
+  comparableName,
+  createTmdbClient,
+  matchCastPhotos,
+  pickPosterPath,
+} from '../../server/services/tmdbClient';
 import { buildStaticFiles, resolveStaticMedia } from '../../server/staticExport';
 import { STATIC_ENDPOINTS } from '../../src/data/endpoints';
 import { parseDataset, parseMediaResponse } from '../../src/data/parseDataset';
@@ -109,6 +114,18 @@ function happyTmdb(url: URL): { status: number; body: unknown } {
       body: { id: 122226, original_name: 'Echo', poster_path: '/echo-poster.jpg' },
     };
   }
+  if (path === '/3/movie/1726/credits') {
+    return {
+      status: 200,
+      body: {
+        cast: [
+          { name: 'Robert Downey Jr.', profile_path: '/rdj.jpg' },
+          { name: 'Gwyneth Paltrow', profile_path: null },
+          { name: 'Persona ajena', profile_path: '/otra.jpg' },
+        ],
+      },
+    };
+  }
   return { status: 404, body: { status_message: 'not found' } };
 }
 
@@ -174,6 +191,9 @@ describe('proxy de TMDB', () => {
       posterUrl: 'https://image.tmdb.org/t/p/w500/ironman-poster.jpg',
       backdropUrl: 'https://image.tmdb.org/t/p/w1280/ironman-backdrop.jpg',
       tmdbUrl: 'https://www.themoviedb.org/movie/1726',
+      castPhotos: {
+        'Robert Downey Jr.': 'https://image.tmdb.org/t/p/w185/rdj.jpg',
+      },
     });
     // Los tráilers salen solo del dataset: el servidor no pide vídeos a TMDB.
     expect(tmdb.calls.every((call) => !call.url.searchParams.has('append_to_response'))).toBe(true);
@@ -427,6 +447,21 @@ describe('utilidades del servidor', () => {
     expect(comparableName('Thunderbolts*')).toBe('thunderbolts');
     expect(comparableName('What If...?')).toBe('what if');
     expect(comparableName("Marvel's The Avengers")).not.toBe(comparableName('Iron Man'));
+  });
+
+  it('empareja las fotos del reparto solo cuando el nombre coincide', () => {
+    expect(
+      matchCastPhotos(
+        ['Robert Downey Jr.', 'Gwyneth Paltrow'],
+        [
+          { name: 'Robert Downey Jr.', profile_path: '/rdj.jpg' },
+          { name: 'Gwyneth Paltrow', profile_path: null },
+          { name: 'Persona ajena', profile_path: '/otra.jpg' },
+        ],
+      ),
+    ).toEqual({
+      'Robert Downey Jr.': 'https://image.tmdb.org/t/p/w185/rdj.jpg',
+    });
   });
 
   it('caduca las entradas de la caché', () => {

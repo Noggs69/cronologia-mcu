@@ -122,7 +122,11 @@ export function TitlePage() {
             <h2 id="reparto" className={styles.heading}>
               Reparto principal
             </h2>
-            <CastList cast={detail.cast} />
+            <CastList
+              cast={detail.cast}
+              photos={catalog.castPhotos.get(title.id)}
+              loading={media.isLoading}
+            />
           </section>
         </div>
 
@@ -131,7 +135,10 @@ export function TitlePage() {
             <h2 id="conexiones" className={styles.heading}>
               Conexiones
             </h2>
-            <Link to="/conexiones" className={styles.mapLink}>
+            <Link
+              to={`/conexiones?titulo=${encodeURIComponent(title.id)}`}
+              className={styles.mapLink}
+            >
               <Icon name="graph" size={16} />
               Ver el mapa
             </Link>

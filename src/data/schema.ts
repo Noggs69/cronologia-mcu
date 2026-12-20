@@ -261,6 +261,8 @@ const titleMediaSchema: z.ZodType<TitleMedia> = z.object({
   posterUrl: httpsUrl.nullable(),
   backdropUrl: httpsUrl.nullable(),
   tmdbUrl: httpsUrl.nullable(),
+  // Las respuestas antiguas pueden no traer fotos: el reparto sigue mostrándose sin ellas.
+  castPhotos: z.record(z.string(), httpsUrl).default({}),
 });
 
 /** Esquema de la respuesta de `GET /api/media`. */

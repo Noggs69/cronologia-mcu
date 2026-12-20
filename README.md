@@ -6,8 +6,8 @@ interno de la ficción, con una explicación original de cada trama y un mapa in
 conexiones entre títulos.
 
 - **Línea temporal** por fases (orden de estreno) o por etapas de la historia (orden cronológico).
-- **Ficha de cada título**: póster y fondo, sinopsis, explicación en tres partes, reparto,
-  tráiler oficial, enlace a Marvel.com y conexiones con otros títulos.
+- **Ficha de cada título**: póster y fondo, sinopsis, explicación en tres partes, reparto con
+  fotos, tráiler oficial, enlace a Marvel.com y conexiones con otros títulos.
 - **Mapa de conexiones** con nodos arrastrables y filtros por personaje, fase y tipo de vínculo.
 - **Buscador y filtros** por texto, fase, personaje, tipo y año.
 - **Progreso**: marca lo que has visto (se guarda en `localStorage`), «Sorpréndeme» y modo sin spoilers.
@@ -20,8 +20,8 @@ conexiones entre títulos.
 ## Requisitos
 
 - Node.js 22.12 o superior (probado con Node 24 LTS) y npm.
-- Opcional: una clave gratuita de TMDB para ver pósters y fondos. Sin ella la aplicación
-  funciona igual, con carátulas generadas por CSS.
+- Opcional: una clave gratuita de TMDB para ver pósters, fondos y fotos del reparto. Sin ella
+  la aplicación funciona igual, con carátulas generadas por CSS.
 
 ## Puesta en marcha
 
@@ -296,12 +296,12 @@ Reglas que se mantienen:
 
 ### API del servidor
 
-| Ruta                      | Respuesta                                                 |
-| ------------------------- | --------------------------------------------------------- |
-| `GET /api/health`         | Estado, versión del dataset y si hay credenciales de TMDB |
-| `GET /api/dataset`        | El dataset validado                                       |
-| `GET /api/media`          | `{ configured, items }` con póster y fondo por título     |
-| `GET /api/media/:titleId` | Lo mismo para un solo título                              |
+| Ruta                      | Respuesta                                                     |
+| ------------------------- | ------------------------------------------------------------- |
+| `GET /api/health`         | Estado, versión del dataset y si hay credenciales de TMDB     |
+| `GET /api/dataset`        | El dataset validado                                           |
+| `GET /api/media`          | `{ configured, items }` con póster, fondo y fotos del reparto |
+| `GET /api/media/:titleId` | Lo mismo para un solo título                                  |
 
 Los errores de TMDB se devuelven como JSON (`{ error, message }`) con código 502 o 503, sin
 incluir nunca la clave ni la URL consultada.

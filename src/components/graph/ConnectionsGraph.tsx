@@ -12,7 +12,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { useReducedMotion } from 'motion/react';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { formatTitleType, releaseYear } from '../../logic/format';
 import { COLUMN_WIDTH, CONNECTION_TYPE_LABELS, type GraphModel } from '../../logic/graph';
 import type { GraphHighlight, GraphSelection } from '../../logic/graphSelection';
@@ -43,6 +43,10 @@ export interface ConnectionsGraphProps {
   watched: ReadonlySet<string>;
   /** Elementos a destacar; el resto se atenúa. `null` = nada seleccionado. */
   highlight: GraphHighlight | null;
+  /** Título marcado en el mapa, si la selección es un título. */
+  selectedTitleId: string | null;
+  /** Título al que hay que encuadrar al abrir el mapa desde una ficha. */
+  focusTitleId: string | null;
   onSelect: (selection: GraphSelection | null) => void;
 }
 
@@ -57,6 +61,8 @@ export function ConnectionsGraph({
   phases,
   watched,
   highlight,
+  selectedTitleId,
+  focusTitleId,
   onSelect,
 }: ConnectionsGraphProps) {
   const reducedMotion = useReducedMotion() ?? false;
@@ -65,6 +71,8 @@ export function ConnectionsGraph({
   /** Posiciones elegidas por el usuario; sobreviven a los cambios de filtro. */
   const draggedRef = useRef(new Map<string, XYPosition>());
   const visibleKeyRef = useRef<string | null>(null);
+  const focusedRef = useRef<string | null>(null);
+  const [flowReady, setFlowReady] = useState(false);
 
   // Reconstruye los nodos cuando cambian los filtros, respetando lo que se haya arrastrado.
   useEffect(() => {
@@ -84,7 +92,7 @@ export function ConnectionsGraph({
       id: title.id,
       type: 'title',
       position: draggedRef.current.get(title.id) ?? position,
-      data: { title, watched: false, dimmed: false },
+      data: { title, watched: false, dimmed: false, selected: false },
       ariaLabel: `${title.title}, ${formatTitleType(title.type).toLowerCase()} de ${String(releaseYear(title))}`,
     }));
     setNodes([...phaseNodes, ...titleNodes]);
@@ -114,11 +122,37 @@ export function ConnectionsGraph({
         if (node.type !== 'title') return node;
         const isWatched = watched.has(node.id);
         const dimmed = highlight !== null && !highlight.titleIds.has(node.id);
-        if (node.data.watched === isWatched && node.data.dimmed === dimmed) return node;
-        return { ...node, data: { ...node.data, watched: isWatched, dimmed } };
+        const selected = selectedTitleId === node.id;
+        if (
+          node.data.watched === isWatched &&
+          node.data.dimmed === dimmed &&
+          node.data.selected === selected
+        ) {
+          return node;
+        }
+        return { ...node, data: { ...node.data, watched: isWatched, dimmed, selected } };
       }),
-    [nodes, watched, highlight],
+    [nodes, watched, highlight, selectedTitleId],
   );
+
+  // Al llegar desde una ficha, encuadra el título y las películas con las que se conecta.
+  useEffect(() => {
+    if (!flowReady || !focusTitleId || focusedRef.current === focusTitleId) return;
+    if (!highlight?.titleIds.has(focusTitleId)) return;
+    if (!nodes.some((node) => node.id === focusTitleId)) return;
+    focusedRef.current = focusTitleId;
+    const frame = requestAnimationFrame(() => {
+      void instanceRef.current?.fitView({
+        nodes: [...highlight.titleIds].map((id) => ({ id })),
+        padding: 0.22,
+        maxZoom: 1,
+        duration: reducedMotion ? 0 : 500,
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [flowReady, focusTitleId, highlight, nodes, reducedMotion]);
 
   const edges = useMemo(() => {
     const titles = new Map(graph.nodes.map((node) => [node.title.id, node.title.title]));
@@ -161,6 +195,7 @@ export function ConnectionsGraph({
         onNodesChange={onNodesChange}
         onInit={(instance) => {
           instanceRef.current = instance;
+          setFlowReady(true);
         }}
         onNodeDragStop={(_event, node) => {
           draggedRef.current.set(node.id, node.position);

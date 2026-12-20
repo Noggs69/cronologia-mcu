@@ -76,6 +76,17 @@ test.describe('mapa de conexiones', () => {
     await expect(page.locator('#detalle-titulo')).toContainText('Iron Man');
   });
 
+  test('abre el mapa con el título de la ficha ya seleccionado', async ({ page }) => {
+    await page.goto('/titulo/iron-man');
+    await page.getByRole('link', { name: 'Ver el mapa' }).click();
+    await expect(page).toHaveURL(/\/conexiones\?titulo=iron-man$/);
+    await expect(page.locator('#detalle-titulo')).toContainText('Iron Man');
+    await expect(
+      page.locator('.react-flow__node[data-id="iron-man"] [data-selected="true"]'),
+    ).toBeVisible();
+    await expect(page.locator('.react-flow__node[data-id="the-avengers"]')).toBeVisible();
+  });
+
   test('ofrece las mismas conexiones como lista de texto', async ({ page }) => {
     const summary = page.getByText('Ver las 105 conexiones como lista');
     await summary.click();

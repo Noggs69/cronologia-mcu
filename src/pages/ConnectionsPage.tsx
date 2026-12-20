@@ -1,4 +1,5 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 import { ConnectionsGraph } from '../components/graph/ConnectionsGraph';
 import { ConnectionTextList } from '../components/graph/ConnectionTextList';
 import { GraphDetails } from '../components/graph/GraphDetails';
@@ -20,7 +21,17 @@ export default function ConnectionsPage() {
   const { spoilerShield } = usePreferences();
   const { watched } = useProgress();
   const api = useConnectionsGraph(catalog);
-  const { select } = api;
+  const { select, reset } = api;
+  const [params] = useSearchParams();
+  const requestedTitle = params.get('titulo');
+  const focusTitleId =
+    requestedTitle !== null && catalog?.titlesById.has(requestedTitle) ? requestedTitle : null;
+
+  useEffect(() => {
+    if (!catalog || focusTitleId === null) return;
+    reset();
+    select({ kind: 'title', id: focusTitleId });
+  }, [catalog, focusTitleId, reset, select]);
 
   const isHidden = useCallback(
     (titleIds: readonly string[]) => isSpoilerHidden(spoilerShield, watched, titleIds),
@@ -86,6 +97,8 @@ export default function ConnectionsPage() {
                 phases={catalog.dataset.phases}
                 watched={watched}
                 highlight={api.highlight}
+                selectedTitleId={api.selection?.kind === 'title' ? api.selection.id : null}
+                focusTitleId={focusTitleId}
                 onSelect={select}
               />
               <GraphDetails details={api.details} isHidden={isHidden} onClear={clearSelection} />

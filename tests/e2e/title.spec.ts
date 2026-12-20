@@ -12,6 +12,10 @@ test.describe('ficha de un título', () => {
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     }
     await expect(page.getByText('Robert Downey Jr.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ver el mapa' })).toHaveAttribute(
+      'href',
+      '/conexiones?titulo=avengers-endgame',
+    );
 
     const official = page.getByRole('link', { name: /Ficha oficial en Marvel\.com/ });
     await expect(official).toHaveAttribute('href', /^https:\/\/www\.marvel\.com\//);
