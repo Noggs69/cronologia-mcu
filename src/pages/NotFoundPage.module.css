@@ -1,0 +1,11 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+}
+
+.title {
+  max-width: 20ch;
+  font-size: var(--text-2xl);
+  text-transform: uppercase;
+}

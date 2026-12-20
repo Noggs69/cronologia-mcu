@@ -1,0 +1,137 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.skipLink {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--focus);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--line);
+  background: rgb(7 8 13 / 82%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.brandMark {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brandText {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.navLink:hover {
+  color: var(--text-1);
+  background: var(--bg-2);
+}
+
+.navLinkActive {
+  color: var(--text-1);
+  background: var(--bg-3);
+}
+
+/*
+ * En pantallas estrechas se ocultan los adornos, no el texto: el nombre de la
+ * marca se recorta visualmente pero sigue disponible para lectores de pantalla.
+ */
+.navIcon {
+  display: none;
+}
+
+.brandText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.main {
+  flex: 1;
+}
+
+/* El foco llega aquí por código al cambiar de página; no necesita contorno. */
+.main:focus,
+.main:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 480px) {
+  .navIcon {
+    display: block;
+  }
+
+  .brandText {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

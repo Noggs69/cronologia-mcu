@@ -1,0 +1,32 @@
+.wrapper {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.poster {
+  width: min(52vw, 220px);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-3);
+  align-content: end;
+}
+
+@media (min-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .poster {
+    width: 100%;
+  }
+}

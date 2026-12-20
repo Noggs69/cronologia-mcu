@@ -1,0 +1,41 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: rgb(7 8 13 / 78%);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.toggle:hover {
+  border-color: #fff;
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}
+
+.toggle[aria-pressed='true'] {
+  border-color: var(--success);
+  background: var(--success);
+  color: #05230f;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.full {
+  min-height: 46px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}

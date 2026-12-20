@@ -1,0 +1,99 @@
+.page {
+  position: relative;
+  isolation: isolate;
+}
+
+/*
+ * Resplandor de fondo que toma el color de la fase que se está leyendo.
+ * El cambio de color entre fases se anima con una transición.
+ */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glowA,
+.glowB {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--accent);
+  filter: blur(120px);
+  transition: background-color 1200ms ease;
+}
+
+.glowA {
+  top: -18vmax;
+  right: -14vmax;
+  width: 52vmax;
+  height: 52vmax;
+  opacity: 0.2;
+}
+
+.glowB {
+  bottom: -26vmax;
+  left: -20vmax;
+  width: 48vmax;
+  height: 48vmax;
+  opacity: 0.1;
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 1200ms ease;
+}
+
+.title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.titleAccent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-1);
+}
+
+.lead {
+  max-width: 58ch;
+  color: var(--text-2);
+  font-size: var(--text-lg);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+}
+
+/* El contenedor animado no debe alterar el ancho de la rejilla. */
+.content > * {
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+    align-items: end;
+    gap: var(--space-7);
+  }
+}

@@ -1,0 +1,121 @@
+.item {
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-md);
+  background: var(--bg-1);
+  box-shadow: 0 0 0 1px var(--line);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 18px 40px -12px color-mix(in srgb, var(--accent) 45%, transparent),
+    var(--shadow-card);
+}
+
+.posterWrap {
+  position: relative;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  overflow: hidden;
+}
+
+.posterWrap > :first-child {
+  border-radius: 0;
+  transition:
+    transform 600ms var(--ease-out),
+    filter var(--duration-base);
+}
+
+.card:hover .posterWrap > :first-child {
+  transform: scale(1.04);
+}
+
+.card[data-watched='true'] .posterWrap > :first-child {
+  filter: saturate(0.35) brightness(0.7);
+}
+
+.type {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(7 8 13 / 82%);
+  color: var(--text-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(6px);
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  border-top: 2px solid var(--accent);
+}
+
+.date {
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* Amplía el área pulsable del enlace a toda la tarjeta. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.meta {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.toggle {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+}

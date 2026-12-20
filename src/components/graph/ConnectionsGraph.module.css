@@ -1,0 +1,57 @@
+.canvas {
+  height: clamp(420px, 72dvh, 860px);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-1);
+
+  /* Tema oscuro de React Flow alineado con el resto de la interfaz. */
+  --xy-background-color: var(--bg-1);
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-controls-button-background-color: var(--bg-3);
+  --xy-controls-button-background-color-hover: var(--brand);
+  --xy-controls-button-color: var(--text-1);
+  --xy-controls-button-color-hover: #fff;
+  --xy-controls-button-border-color: var(--line-strong);
+  --xy-attribution-background-color: transparent;
+}
+
+.canvas :global(.react-flow__node) {
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  text-align: left;
+  width: auto;
+}
+
+.canvas :global(.react-flow__node:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.canvas :global(.react-flow__edge) {
+  cursor: pointer;
+}
+
+.canvas :global(.react-flow__attribution a) {
+  color: var(--text-3);
+}
+
+.minimap {
+  display: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .minimap {
+    display: block;
+  }
+}

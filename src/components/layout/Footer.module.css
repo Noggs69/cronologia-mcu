@@ -1,0 +1,46 @@
+.footer {
+  margin-top: var(--space-8);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.inner p {
+  max-width: 75ch;
+}
+
+.attribution {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.logoLink {
+  display: inline-block;
+  width: fit-content;
+  padding: var(--space-1);
+}
+
+.wordmark {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6fd3f7;
+}
+
+.legal {
+  color: var(--text-3);
+}
+
+@media (min-width: 720px) {
+  .attribution {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-5);
+  }
+}
