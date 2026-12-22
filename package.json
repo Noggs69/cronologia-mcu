@@ -16,6 +16,7 @@
     "build:static": "npm run typecheck && vite build --mode static --outDir dist/static && tsx scripts/build-static.ts",
     "preview:static": "wrangler pages dev dist/static",
     "deploy:cloudflare": "npm run build:static && wrangler pages deploy dist/static --project-name cronologia-mcu --branch main",
+    "deploy:worker": "npm run build:static && wrangler deploy",
     "start": "node dist/server/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
     "test": "vitest run",

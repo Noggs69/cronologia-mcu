@@ -27,6 +27,9 @@ test.describe('accesibilidad', () => {
 
   test('la ficha de un título no tiene infracciones WCAG AA detectables', async ({ page }) => {
     await page.goto('/titulo/captain-america-civil-war');
+    await page
+      .getByRole('button', { name: 'Marcar como visto: Capitán América: Civil War', exact: true })
+      .click();
     await expect(page.getByRole('heading', { name: 'Qué ocurre' })).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(summarize(results.violations)).toEqual([]);
@@ -58,10 +61,10 @@ test.describe('accesibilidad', () => {
   test('el orden se puede cambiar solo con el teclado', async ({ page, isMobile }) => {
     test.skip(isMobile, 'La navegación con teclado se prueba en escritorio');
     await page.goto('/');
-    await page.getByRole('radio', { name: /Orden de estreno/ }).focus();
+    await page.getByRole('radio', { name: /Orden cronológico/ }).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('radio', { name: /Orden cronológico/ })).toBeChecked();
-    await expect(page.locator('#etapa-origins')).toBeVisible();
+    await expect(page.getByRole('radio', { name: /Orden de estreno/ })).toBeChecked();
+    await expect(page.locator('#fase-1')).toBeVisible();
   });
 
   test('respeta prefers-reduced-motion', async ({ page }) => {

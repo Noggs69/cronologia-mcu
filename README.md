@@ -5,12 +5,14 @@ Aplicación web que presenta la cronología completa del Universo Cinematográfi
 interno de la ficción, con una explicación original de cada trama y un mapa interactivo de las
 conexiones entre títulos.
 
-- **Línea temporal** por fases (orden de estreno) o por etapas de la historia (orden cronológico).
+- **Línea temporal** por etapas de la historia (orden cronológico, el de entrada) o por fases
+  (orden de estreno).
 - **Ficha de cada título**: póster y fondo, sinopsis, explicación en tres partes, reparto con
   fotos, tráiler oficial, enlace a Marvel.com y conexiones con otros títulos.
 - **Mapa de conexiones** con nodos arrastrables y filtros por personaje, fase y tipo de vínculo.
 - **Buscador y filtros** por texto, fase, personaje, tipo y año.
-- **Progreso**: marca lo que has visto (se guarda en `localStorage`), «Sorpréndeme» y modo sin spoilers.
+- **Progreso**: marca lo que has visto (se guarda en `localStorage`), «Sorpréndeme» y modo sin
+  spoilers, activo al entrar para no adelantar la trama.
 - **Opinión**: un botón flotante abre un formulario de valoración que se envía a Formspree.
 - **Accesible**: teclado, lectores de pantalla, contraste AA y `prefers-reduced-motion`.
 
@@ -52,6 +54,7 @@ npm start                 # sirve API y cliente en http://localhost:8787
 | `npm run build:static`        | Genera el sitio estático para Cloudflare Pages en `dist/static`     |
 | `npm run preview:static`      | Sirve `dist/static` con el emulador local de Cloudflare Pages       |
 | `npm run deploy:cloudflare`   | Compila el sitio estático y lo publica en Cloudflare Pages          |
+| `npm run deploy:worker`       | Compila el sitio estático y lo publica como Worker de Cloudflare    |
 | `npm test`                    | Tests unitarios y de datos con Vitest                               |
 | `npm run test:e2e`            | Tests de interfaz con Playwright sobre la compilación de producción |
 | `npm run test:e2e:cloudflare` | Los mismos tests sobre la versión estática de Cloudflare Pages      |
@@ -366,8 +369,9 @@ incluir nunca la clave ni la URL consultada.
    hoja y los colores de fase salen de una única variable `--accent`.
 8. **Motion para las animaciones de entrada y React Flow para el grafo**, este último cargado
    bajo demanda para no penalizar la página principal.
-9. **Modo sin spoilers** como interpretación del «modo sorpresa»: con él activo, las
-   explicaciones, hechos y conexiones de lo que no has visto quedan ocultos hasta que los pides.
+9. **Modo sin spoilers** como interpretación del «modo sorpresa»: viene activo al entrar. Las
+   explicaciones, hechos, conexiones y resúmenes de etapa de lo que no has visto quedan ocultos
+   hasta que los pides o marcas esos títulos como vistos.
 10. **Estado con almacenes mínimos** (`useSyncExternalStore`) en lugar de una librería de estado:
     progreso y preferencias se guardan en `localStorage` validados con Zod; los datos remotos
     los gestiona TanStack Query.
@@ -443,6 +447,10 @@ Cosas que conviene saber:
   título, vuelve a desplegar.
 - Las rutas como `/titulo/iron-man` funcionan al recargar porque Pages sirve `index.html` cuando
   no encuentra un archivo. No añadas un `404.html` en la raíz: desactivaría ese comportamiento.
+- Si publicas el mismo `dist/static` como Worker (`*.workers.dev`), hace falta
+  `wrangler.jsonc` con `assets.not_found_handling` en `single-page-application`. Sin eso,
+  recargar una ficha o el mapa devuelve 404. El comando de despliegue debe ser
+  `npx wrangler deploy`, después de `npm run build:static`.
 - La política de seguridad solo admite scripts del propio sitio. Si activas Cloudflare Web
   Analytics, añade su dominio a `script-src` y `connect-src` en `server/securityHeaders.ts`.
 - `npm run test:e2e:cloudflare` ejecuta las pruebas de interfaz contra esta versión, servida

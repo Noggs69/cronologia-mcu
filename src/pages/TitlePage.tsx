@@ -86,7 +86,9 @@ export function TitlePage() {
             <h2 id="sinopsis" className={styles.heading}>
               De qué va
             </h2>
-            <p className={styles.synopsis}>{title.synopsis}</p>
+            <SpoilerGuard hidden={hideOwnSpoilers} subject="la sinopsis">
+              <p className={styles.synopsis}>{title.synopsis}</p>
+            </SpoilerGuard>
           </section>
 
           <section aria-labelledby="explicacion">

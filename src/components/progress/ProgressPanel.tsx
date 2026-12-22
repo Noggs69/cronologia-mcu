@@ -85,7 +85,7 @@ export function ProgressPanel({
       <div className={styles.bottom}>
         <Switch
           label="Modo sin spoilers"
-          description="Oculta explicaciones y conexiones de lo que no has visto."
+          description="Oculta la trama, los hechos y las conexiones de lo que no has visto."
           checked={spoilerShield}
           onChange={onSpoilerShieldChange}
         />

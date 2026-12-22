@@ -30,35 +30,37 @@ export function SegmentedControl<T extends string>({
   const name = useId();
   return (
     <fieldset className={styles.group}>
-      <legend className="visually-hidden">{legend}</legend>
-      {options.map((option) => {
-        const checked = option.value === value;
-        return (
-          <label key={option.value} className={styles.option} data-checked={checked}>
-            <input
-              className={styles.input}
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={checked}
-              onChange={() => {
-                onChange(option.value);
-              }}
-            />
-            {checked ? (
-              <motion.span
-                className={styles.thumb}
-                layoutId={`${name}-thumb`}
-                transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+      <legend className={styles.legend}>{legend}</legend>
+      <div className={styles.options}>
+        {options.map((option) => {
+          const checked = option.value === value;
+          return (
+            <label key={option.value} className={styles.option} data-checked={checked}>
+              <input
+                className={styles.input}
+                type="radio"
+                name={name}
+                value={option.value}
+                checked={checked}
+                onChange={() => {
+                  onChange(option.value);
+                }}
               />
-            ) : null}
-            <span className={styles.text}>
-              <span className={styles.label}>{option.label}</span>
-              {option.hint ? <span className={styles.hint}>{option.hint}</span> : null}
-            </span>
-          </label>
-        );
-      })}
+              {checked ? (
+                <motion.span
+                  className={styles.thumb}
+                  layoutId={`${name}-thumb`}
+                  transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                />
+              ) : null}
+              <span className={styles.text}>
+                <span className={styles.label}>{option.label}</span>
+                {option.hint ? <span className={styles.hint}>{option.hint}</span> : null}
+              </span>
+            </label>
+          );
+        })}
+      </div>
     </fieldset>
   );
 }

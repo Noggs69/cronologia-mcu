@@ -97,10 +97,10 @@ describe('progreso guardado', () => {
 });
 
 describe('preferencias guardadas', () => {
-  it('usa orden de estreno y spoilers visibles por defecto', () => {
+  it('usa orden cronológico y el modo sin spoilers por defecto', () => {
     expect(createPreferencesStore(memoryStorage()).get()).toEqual({
-      orderMode: 'release',
-      spoilerShield: false,
+      orderMode: 'chronological',
+      spoilerShield: true,
     });
   });
 
@@ -108,14 +108,14 @@ describe('preferencias guardadas', () => {
     const storage = memoryStorage({
       [PREFERENCES_KEY]: JSON.stringify({ orderMode: 'alfabetico', spoilerShield: true }),
     });
-    expect(createPreferencesStore(storage).get().orderMode).toBe('release');
+    expect(createPreferencesStore(storage).get().orderMode).toBe('chronological');
   });
 
-  it('recuerda el orden cronológico y el modo sin spoilers', () => {
+  it('recuerda el orden de estreno y el modo sin spoilers', () => {
     const storage = memoryStorage();
-    createPreferencesStore(storage).set({ orderMode: 'chronological', spoilerShield: true });
+    createPreferencesStore(storage).set({ orderMode: 'release', spoilerShield: true });
     expect(createPreferencesStore(storage).get()).toEqual({
-      orderMode: 'chronological',
+      orderMode: 'release',
       spoilerShield: true,
     });
   });

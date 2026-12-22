@@ -21,8 +21,8 @@ import type { OrderMode } from '../logic/sorting';
 import styles from './TimelinePage.module.css';
 
 const ORDER_OPTIONS: readonly SegmentedOption<OrderMode>[] = [
-  { value: 'release', label: 'Orden de estreno', hint: 'Como llegó a las pantallas' },
   { value: 'chronological', label: 'Orden cronológico', hint: 'Como ocurre en la ficción' },
+  { value: 'release', label: 'Orden de estreno', hint: 'Como llegó a las pantallas' },
 ];
 
 /** Página principal: línea temporal por fases o etapas, con buscador, filtros y progreso. */

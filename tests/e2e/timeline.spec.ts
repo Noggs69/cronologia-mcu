@@ -1,29 +1,32 @@
 import { expect, test } from './fixtures';
 
 test.describe('línea temporal', () => {
-  test('muestra las seis fases con todos los títulos', async ({ page }) => {
+  test('muestra las etapas de la historia con todos los títulos', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Cronología');
-    await expect(page.locator('section[id^="fase-"]')).toHaveCount(6);
+    await expect(page.getByRole('radio', { name: /Orden cronológico/ })).toBeChecked();
+    await expect(page.locator('section[id^="etapa-"]')).not.toHaveCount(0);
     await expect(page.getByRole('article')).toHaveCount(63);
     await expect(page.getByRole('search').getByRole('status')).toHaveText('63 títulos');
-    await expect(page.getByRole('navigation', { name: 'Fases' }).getByRole('link')).toHaveCount(6);
+    await expect(
+      page.getByRole('navigation', { name: 'Etapas de la historia' }).getByRole('link'),
+    ).not.toHaveCount(0);
   });
 
   test('alterna entre orden de estreno y orden cronológico y lo recuerda', async ({ page }) => {
     await page.goto('/');
     const firstCard = page.getByRole('article').first().getByRole('heading');
-    await expect(firstCard).toHaveText('Iron Man');
-
-    await page.getByRole('radio', { name: /Orden cronológico/ }).check();
     await expect(firstCard).toHaveText('Ojos de Wakanda');
-    await expect(page.locator('#etapa-origins')).toBeVisible();
-    await expect(page.locator('section[id^="fase-"]')).toHaveCount(0);
+
+    await page.getByRole('radio', { name: /Orden de estreno/ }).check();
+    await expect(firstCard).toHaveText('Iron Man');
+    await expect(page.locator('section[id^="fase-"]')).toHaveCount(6);
+    await expect(page.locator('section[id^="etapa-"]')).toHaveCount(0);
     await expect(page.getByRole('article')).toHaveCount(63);
 
     await page.reload();
-    await expect(page.getByRole('radio', { name: /Orden cronológico/ })).toBeChecked();
-    await expect(firstCard).toHaveText('Ojos de Wakanda');
+    await expect(page.getByRole('radio', { name: /Orden de estreno/ })).toBeChecked();
+    await expect(firstCard).toHaveText('Iron Man');
   });
 
   test('busca por texto e informa cuando no hay resultados', async ({ page }) => {
@@ -49,6 +52,7 @@ test.describe('línea temporal', () => {
     const filters = page.getByRole('search');
     const cards = page.getByRole('article');
 
+    await page.getByRole('radio', { name: /Orden de estreno/ }).check();
     await filters.getByRole('button', { name: 'Fase 4' }).click();
     await filters.getByRole('button', { name: 'Series' }).click();
     await expect(filters.getByRole('button', { name: 'Fase 4' })).toHaveAttribute(
@@ -88,7 +92,7 @@ test.describe('línea temporal', () => {
     );
     await expect(page.getByText('Siguiente por ver')).toBeVisible();
     await expect(page.locator('a', { hasText: 'Siguiente por ver' })).toContainText(
-      'El increíble Hulk',
+      'Ojos de Wakanda',
     );
 
     await page.reload();
@@ -110,7 +114,11 @@ test.describe('línea temporal', () => {
 
   test('el modo sin spoilers oculta la explicación de lo que no se ha visto', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('switch', { name: /Modo sin spoilers/ }).click();
+    await expect(page.getByRole('switch', { name: /Modo sin spoilers/ })).toBeChecked();
+    await expect(page.getByText('Thanos borra a media población')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'El Chasquido y el Lapso' })).toHaveCount(0);
+    await expect(page.getByText('El Chasquido', { exact: true })).toHaveCount(0);
+
     await page.getByRole('link', { name: 'Iron Man', exact: true }).click();
 
     await expect(page).toHaveURL(/\/titulo\/iron-man$/);

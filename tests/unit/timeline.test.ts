@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { sortTitles } from '../../src/logic/sorting';
 import {
   buildTimelineSections,
+  concealTimelineSection,
   eraForEvent,
   indexPrimaryEvents,
   phaseCaption,
+  sectionHasUnwatched,
   UNIVERSE_ERAS,
 } from '../../src/logic/timeline';
 import { loadRealDataset, makeTitle } from './helpers';
@@ -132,6 +134,20 @@ describe('buildTimelineSections', () => {
     expect(sections).toHaveLength(1);
     expect(sections[0]?.titles).toHaveLength(1);
     expect(sections[0]?.totalTitles).toBe(6);
+  });
+
+  it('oculta el nombre y el resumen de una etapa mientras quede algo sin ver', () => {
+    const sections = buildTimelineSections(dataset, dataset.titles, 'chronological');
+    const blip = sections.find((section) => section.id === 'etapa-blip');
+    expect(blip).toBeDefined();
+    if (!blip) return;
+    expect(sectionHasUnwatched(blip, dataset, new Set())).toBe(true);
+    expect(concealTimelineSection(blip)).toMatchObject({
+      name: blip.caption,
+      description: 'El resumen de esta etapa aparece cuando hayas visto sus títulos.',
+    });
+    const watched = new Set(dataset.titles.map((title) => title.id));
+    expect(sectionHasUnwatched(blip, dataset, watched)).toBe(false);
   });
 
   it('adjunta a cada etapa solo los hechos de los títulos visibles', () => {

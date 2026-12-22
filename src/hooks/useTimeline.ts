@@ -10,7 +10,9 @@ import { computeProgress, nextUnwatched, type ProgressSummary } from '../logic/p
 import { type OrderMode, sortTitles } from '../logic/sorting';
 import {
   buildTimelineSections,
+  concealTimelineSection,
   type EraEventsView,
+  sectionHasUnwatched,
   splitEraEvents,
   type TimelineSection,
   titleDateLabel,
@@ -92,18 +94,21 @@ export function useTimeline({
     const visible = filterTitles(dataset.titles, filters, charactersById);
 
     const sections = buildTimelineSections(dataset, visible, orderMode).map(
-      (section): TimelineSectionModel => ({
-        section,
-        progress: computeProgress(section.titles, watched),
-        events:
-          section.kind === 'era'
-            ? splitEraEvents(section.events, titlesById, spoilerShield, watched)
-            : null,
-        cards: section.titles.map((title) => ({
-          title,
-          date: titleDateLabel(title, orderMode, primaryEvents),
-        })),
-      }),
+      (section): TimelineSectionModel => {
+        const hideSpoilers = spoilerShield && sectionHasUnwatched(section, dataset, watched);
+        return {
+          section: hideSpoilers ? concealTimelineSection(section) : section,
+          progress: computeProgress(section.titles, watched),
+          events:
+            section.kind === 'era'
+              ? splitEraEvents(section.events, titlesById, spoilerShield, watched)
+              : null,
+          cards: section.titles.map((title) => ({
+            title,
+            date: titleDateLabel(title, orderMode, primaryEvents),
+          })),
+        };
+      },
     );
 
     return {

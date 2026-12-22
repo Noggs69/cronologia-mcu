@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cronologia-mcu",
+  "compatibility_date": "2026-12-16",
+  // El sitio es una SPA: al recargar /titulo/iron-man no hay un archivo con esa ruta.
+  // Sin esto, Workers responde 404 en lugar de devolver index.html.
+  "assets": {
+    "directory": "./dist/static",
+    "not_found_handling": "single-page-application"
+  }
+}

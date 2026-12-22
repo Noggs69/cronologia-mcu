@@ -3,6 +3,9 @@ import { expect, test } from './fixtures';
 test.describe('ficha de un título', () => {
   test('muestra datos, explicación en tres partes, reparto y conexiones', async ({ page }) => {
     await page.goto('/titulo/avengers-endgame');
+    await page
+      .getByRole('button', { name: 'Marcar como visto: Vengadores: Endgame', exact: true })
+      .click();
     await expect(page).toHaveTitle(/Vengadores: Endgame/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vengadores: Endgame');
     await expect(page.getByText('26 de abril de 2019')).toBeVisible();
@@ -59,8 +62,8 @@ test.describe('ficha de un título', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Iron Man');
 
     await page.getByRole('link', { name: /Siguiente/ }).click();
-    await expect(page).toHaveURL(/\/titulo\/the-incredible-hulk$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('El increíble Hulk');
+    await expect(page).toHaveURL(/\/titulo\/iron-man-2$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Iron Man 2');
 
     await page.getByRole('link', { name: /Línea temporal/ }).click();
     await expect(page).toHaveURL(/\/$/);

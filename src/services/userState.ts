@@ -17,7 +17,7 @@ export interface PreferencesState {
 }
 
 export const PROGRESS_KEY = 'cronologia-mcu:progreso:v1';
-export const PREFERENCES_KEY = 'cronologia-mcu:preferencias:v1';
+export const PREFERENCES_KEY = 'cronologia-mcu:preferencias:v2';
 
 const progressSchema: z.ZodType<ProgressState> = z.object({
   watchedIds: z.array(z.string()),
@@ -43,7 +43,7 @@ export function createPreferencesStore(storage: StorageLike | null) {
   return createPersistentStore<PreferencesState>({
     key: PREFERENCES_KEY,
     schema: preferencesSchema,
-    fallback: { orderMode: 'release', spoilerShield: false },
+    fallback: { orderMode: 'chronological', spoilerShield: true },
     storage,
   });
 }

@@ -209,6 +209,40 @@ export function buildTimelineSections(
   })).filter((section) => section.titles.length > 0);
 }
 
+/**
+ * Indica si algún título de la sección sigue sin verse.
+ * Mira el dataset completo, no solo lo que dejan pasar los filtros.
+ */
+export function sectionHasUnwatched(
+  section: Pick<TimelineSection, 'id' | 'kind'>,
+  dataset: Dataset,
+  watchedIds: ReadonlySet<string>,
+): boolean {
+  const primary = indexPrimaryEvents(dataset.timelineEvents);
+  return dataset.titles.some((title) => {
+    if (watchedIds.has(title.id)) return false;
+    if (section.kind === 'phase') return section.id === `fase-${String(title.phase)}`;
+    const event = primary.get(title.id);
+    const eraId = event ? eraForEvent(event) : OUTSIDE_ERA_ID;
+    return section.id === `etapa-${eraId}`;
+  });
+}
+
+/**
+ * Quita de una sección el nombre y el resumen que adelantan la trama.
+ * El rango de años o el número de fase se mantienen para poder orientarse.
+ */
+export function concealTimelineSection(section: TimelineSection): TimelineSection {
+  return {
+    ...section,
+    name: section.kind === 'era' ? section.caption : section.name,
+    description:
+      section.kind === 'era'
+        ? 'El resumen de esta etapa aparece cuando hayas visto sus títulos.'
+        : 'El resumen de esta fase aparece cuando hayas visto sus títulos.',
+  };
+}
+
 /** Fecha que muestra la tarjeta de un título según el orden elegido. */
 export interface TitleDateLabel {
   /** Qué representa la fecha; se lee antes que ella en los lectores de pantalla. */
